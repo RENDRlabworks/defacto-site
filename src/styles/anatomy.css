@@ -1,0 +1,15 @@
+/* anatomy: the reference component beside its four parts, driven by a sliding switch */
+.sw{position:relative}
+.sw i{position:absolute;top:var(--space-1);bottom:var(--space-1);left:0;width:var(--w,80px);transform:translateX(var(--x,0));border-radius:calc(var(--radius-sm) - var(--space-1));background:var(--raised);border:1px solid var(--line-strong);transition:transform .45s var(--ease),width .45s var(--ease)}
+.sw .nk-segment{position:relative;z-index:1}
+.sw .nk-segment[aria-checked="true"]{background:transparent;border-color:transparent}
+.anat{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:start}
+.parts{list-style:none;padding:0;display:grid;gap:var(--space-5)}
+.part-card{display:grid;gap:var(--space-3);padding:22px 24px;border-radius:var(--radius-2xl);background:var(--shell);border:1px solid var(--line-shell);transition:border-color .3s ease,background .3s ease}
+.part-card.on{border-color:var(--line-strong);background:linear-gradient(var(--hover),var(--hover)),var(--shell)}
+.part-card p{color:var(--text-soft);font-size:15px;max-width:46ch}
+.part-card .nk-code{color:var(--text-muted)}
+.exhibit{position:sticky;top:96px;display:flex;justify-content:center}
+.storage .part{border-radius:var(--radius-xl);transition:box-shadow .3s ease}
+.storage .part.lit{box-shadow:0 0 0 1px var(--accent)}
+@media (max-width:980px){.anat{grid-template-columns:minmax(0,1fr)}.exhibit{position:relative;top:0;order:-1;min-width:0}}

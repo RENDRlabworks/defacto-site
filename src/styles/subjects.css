@@ -1,0 +1,9 @@
+/* component marquee */
+.logos{padding:40px 0 10px;text-align:center}
+.logos>.nk-label{white-space:normal}
+.marq{margin-top:var(--space-6);padding:var(--space-6) 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.marq>div{display:flex;gap:56px;width:max-content;animation:marq 44s linear infinite;font-size:20px;letter-spacing:-0.02em;font-weight:500}
+.marq span{display:flex;align-items:center;gap:var(--space-5);color:var(--text-soft);white-space:nowrap}
+.ico{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:var(--radius-md);background:var(--raised);border:1px solid var(--line-strong);color:var(--text);box-shadow:var(--shadow-inset-line)}
+.ico svg{width:20px;height:20px}
+@keyframes marq{to{transform:translateX(-50%)}}

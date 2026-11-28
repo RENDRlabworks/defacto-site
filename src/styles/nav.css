@@ -1,0 +1,8 @@
+/* nav: a small shell floating 14px from the top */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:40;display:flex;justify-content:center;pointer-events:none}
+.nav-in{pointer-events:auto;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-5);border-radius:var(--radius-2xl);border:1px solid var(--line-shell);
+  background:color-mix(in srgb,var(--shell) 72%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:var(--shadow-shell)}
+.logo{display:flex;align-items:center;gap:var(--space-4);margin-right:var(--space-5)}
+.logo .mark{width:24px;height:24px}
+.nav-in .nk-nav-link{text-decoration:none}
+@media (max-width:720px){.nav-in .nk-nav-links{display:none}.logo{margin-right:var(--space-2)}}
