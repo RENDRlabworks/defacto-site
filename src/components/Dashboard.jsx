@@ -99,7 +99,7 @@ function Chart({ values, visible }) {
         </svg>
         <div className="cline" style={{ left }} />
         <div className="cdot" style={{ left, top }} />
-        <div className="ctip nk-figure-sm" style={{ left, top, '--tx': i > 9 ? '-100%' : i < 2 ? '0%' : '-50%' }}>{Math.round(values[i])} GB · {MONTHS[i]}</div>
+        <div className="ctip nk-figure-sm" style={{ left, top, '--tx': i > 9 ? '-100%' : i < 2 ? '0%' : '-50%', '--ty': py(values[i]) < 60 ? '60%' : '-160%' }}>{Math.round(values[i])} GB · {MONTHS[i]}</div>
       </div>
       <div className="months">{MONTHS.map(m => <span key={m} className="nk-meta">{m}</span>)}</div>
     </div>
@@ -257,8 +257,8 @@ export default function Dashboard({ ref: outerRef }) {
             </div>
           </div>
           <div className="kpis">
-            <Kpi label="Queued · all projects" trend="Up 12%" value={(queue / 1000).toFixed(2) + ' TB'} spark />
-            <Kpi label="Delivered · November" trend="Up 31%" value={Math.round(delivered) + ' GB'} flash={flash} />
+            <Kpi label="Queued now" trend="Up 12%" value={(queue / 1000).toFixed(2) + ' TB'} spark />
+            <Kpi label="Delivered" trend="Up 31%" value={Math.round(delivered) + ' GB'} flash={flash} />
             <Kpi label="On time · 30 days" trend="Up 4 pts" value={Math.round(rate) + '%'} />
           </div>
           <div className="mid">
