@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { createGL, runLoop, observeSize, watchVisible, tokenRGB, REDUCED } from '../lib/gl'
-import { Chip } from './ui'
+import { SectionHead } from './ui'
 
 // The five data shades, brightest first, with their contrast against panel.
 const SHADES = [
@@ -67,11 +67,9 @@ export default function Prism() {
   return (
     <section id="shades">
       <div className="wrap">
-        <div className="head rv">
-          <Chip>Data</Chip>
-          <h2>Data comes in white.<br /><span className="fade">It leaves in five shades.</span></h2>
-          <p className="lede">There are no hues. Five shades of white, brightest first, with data-5 always last and always the catch-all. The accent is never one of them.</p>
-        </div>
+        <SectionHead n="02" name="Data" title="Data comes in white." fade="It leaves in five shades.">
+          There are no hues. Five shades of white, brightest first, with data-5 always last and always the catch-all. The accent is never one of them.
+        </SectionHead>
         <div className="prism rv" ref={box}>
           <canvas id="spec" ref={canvas} aria-hidden="true" />
           <div className="pin"><b className="num">1 accent</b><span className="nk-label">#FFFFFF · selected, projected, primary</span></div>

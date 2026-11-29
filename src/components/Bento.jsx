@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { registerGlow } from '../lib/tileGlow'
 import { REDUCED, token } from '../lib/gl'
 import { useTween, useVisible, wait } from '../lib/hooks'
-import { Chip, Spark } from './ui'
+import { SectionHead, Spark } from './ui'
 
 // Light at the bottom of a tile. Colors are token names, resolved at runtime.
 function Glow(props) {
@@ -254,11 +254,9 @@ export default function Bento() {
   return (
     <section id="principles">
       <div className="wrap">
-        <div className="head rv">
-          <Chip>Principles</Chip>
-          <h2>One question.<br /><span className="fade">One action.</span></h2>
-          <p className="lede">Every component answers one question and offers one action. The subject changes the words and the numbers. It never changes the structure, the colors or the type.</p>
-        </div>
+        <SectionHead n="01" name="Principles" title="One question." fade="One action.">
+          Every component answers one question and offers one action. The subject changes the words and the numbers. It never changes the structure, the colors or the type.
+        </SectionHead>
         <div className="bento">
           <Tile span="s4" glow={{ c1: 'accent', c2: 'data-3', seed: 1 }}>
             <h3>Agents speak the same language</h3>

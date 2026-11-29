@@ -88,3 +88,14 @@ export function Ghost({ href, dot, download, small, children }) {
     </a>
   )
 }
+
+// Section opening: a hairline, a mono index and name, the headline left and its one paragraph right.
+export function SectionHead({ n, name, title, fade, children }) {
+  return (
+    <header className="head rv">
+      <div className="head-idx"><span className="nk-label">{n}</span><span className="nk-label">{name}</span></div>
+      <h2>{title}{fade && <><br /><span className="fade">{fade}</span></>}</h2>
+      {children && <p className="lede">{children}</p>}
+    </header>
+  )
+}
